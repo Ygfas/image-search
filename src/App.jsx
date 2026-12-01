@@ -131,7 +131,8 @@ class App extends React.Component {
 
   handleFilter = async (filter) => {
     this.resetFallingText();
-    const images = await this.imageService.searchImages(filter, 1);
+    // FIX: Use imageService directly instead of this.imageService
+    const images = await imageService.searchImages(filter, 1);
     this.setState({
       images,
       filter,
